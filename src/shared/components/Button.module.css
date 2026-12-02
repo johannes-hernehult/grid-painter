@@ -1,0 +1,19 @@
+.button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #222222;
+  border-radius: 0.25rem;
+  background-color: #ffffff;
+  color: #222222;
+  cursor: pointer;
+}
+
+.filled,
+.button[aria-pressed="true"] {
+  background-color: #222222;
+  color: #ffffff;
+}
+
+.danger {
+  border-color: #a32020;
+  color: #a32020;
+}
