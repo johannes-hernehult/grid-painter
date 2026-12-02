@@ -1,3 +1,6 @@
+/* ============================================================
+   Theme
+   ============================================================ */
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
@@ -15,26 +18,27 @@
   --color-muted: #737b89;
   --color-border: #e5e8ed;
   --color-border-strong: #d2d7e0;
+  --color-border-hover: #b9c0ce;
+  --color-grid: #e4e7ed;
   --color-primary: #5969d8;
   --color-primary-hover: #4858c4;
   --color-primary-soft: #eef0ff;
+  --color-on-primary: #ffffff;
   --color-danger: #bd5159;
   --color-danger-border: #e8bfc2;
   --color-danger-soft: #fff1f1;
   --color-focus: #7181eb;
-  --color-on-primary: #ffffff;
-  --color-border-hover: #b9c0ce;
-  --color-grid: #e4e7ed;
 
   --radius-small: 0.65rem;
   --radius-medium: 1rem;
-  --radius-large: 1.35rem;
   --shadow-card: 0 10px 30px rgb(32 42 62 / 5%);
-  --shadow-card-hover: 0 14px 34px rgb(32 42 62 / 9%);
   --shadow-board: 0 16px 38px rgb(32 42 62 / 9%);
-  --transition-fast: 160ms ease;
+  --transition: 160ms ease;
 }
 
+/* ============================================================
+   Base
+   ============================================================ */
 *,
 *::before,
 *::after {
@@ -47,35 +51,21 @@
 
 html {
   min-width: 320px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
   padding: clamp(1rem, 4vw, 2.5rem);
-  background:
-    radial-gradient(ellipse at 50% -20%, var(--color-surface) 0, transparent 55%),
-    var(--color-page);
+  background: var(--color-page);
   color: var(--color-text);
   line-height: 1.55;
-}
-
-#root {
-  min-height: calc(100vh - 2 * clamp(1rem, 4vw, 2.5rem));
-}
-
-h1,
-h2,
-h3 {
-  color: var(--color-text);
-  line-height: 1.2;
-  letter-spacing: -0.035em;
 }
 
 h1 {
   font-size: clamp(1.75rem, 4vw, 2.25rem);
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
 }
 
 p {
@@ -86,37 +76,248 @@ a {
   color: inherit;
 }
 
-::selection {
-  background: var(--color-primary-soft);
-  color: var(--color-primary-hover);
-}
-
-img,
-picture,
-video,
-canvas,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
 button,
-input,
-select,
-textarea {
+input {
   font: inherit;
 }
 
-button {
-  color: inherit;
+/* ============================================================
+   Navigation
+   ============================================================ */
+.nav {
+  display: flex;
+  gap: 0.4rem;
+  width: min(100%, 1040px);
+  margin: 0 auto 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-@media (max-width: 520px) {
-  body {
-    padding: 1rem;
-  }
+.nav a {
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-small);
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
 
-  #root {
-    min-height: calc(100vh - 2rem);
-  }
+.nav a:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.button:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-surface-subtle);
+}
+
+/* "primary" buttons and the selected tool look the same. */
+.button.primary,
+.button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button.primary:hover,
+.button[aria-pressed="true"]:hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+}
+
+.button.danger {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.button.danger:hover {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.button:focus-visible,
+.nav a:focus-visible,
+.pixel:focus-visible,
+.swatch:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Editor page
+   ============================================================ */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+.swatch {
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-border-strong);
+  cursor: pointer;
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.board {
+  display: grid;
+  gap: 1px;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  align-self: center;
+  overflow: hidden;
+  padding: 1px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-grid);
+  box-shadow: var(--shadow-board);
+  touch-action: none;
+  user-select: none;
+}
+
+.pixel {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-surface);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pixel:focus-visible {
+  outline-offset: -2px;
+}
+
+.save-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 3rem;
+}
+
+.save-controls p {
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   Gallery page
+   ============================================================ */
+.gallery {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+}
+
+.gallery h1 {
+  margin-bottom: 0.45rem;
+}
+
+.gallery-count {
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.alert {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-small);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.gallery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr));
+  gap: 1.15rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  padding: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery-title {
+  margin: 0.7rem 0;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.preview {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 1px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-grid);
+}
+
+.preview-pixel {
+  background-color: var(--color-surface);
 }

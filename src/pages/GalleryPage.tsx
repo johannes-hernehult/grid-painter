@@ -1,47 +1,60 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
-import {
-  GalleryItem,
-  MAX_GALLERY_IMAGES,
-  useGallery,
-  type EditNavigationState,
-} from "../features/gallery";
-import styles from "./GalleryPage.module.css";
+import { Preview } from "../components/Preview";
+import { loadImages, MAX_IMAGES, saveImages } from "../storage";
 
 export function GalleryPage() {
-  const { images, error, deleteImage } = useGallery();
   const navigate = useNavigate();
+  const [images, setImages] = useState(loadImages);
+  const [error, setError] = useState("");
 
-  function editImage(imageIndex: number) {
-    const state: EditNavigationState = {
-      pixels: images[imageIndex],
-      imageIndex,
-    };
-    navigate("/", { state });
+  function editImage(index: number) {
+    navigate("/", { state: { imageIndex: index } });
+  }
+
+  function deleteImage(index: number) {
+    const remaining = images.filter((_, i) => i !== index);
+
+    try {
+      saveImages(remaining);
+      setImages(remaining);
+      setError("");
+    } catch {
+      setError("Could not delete the image from browser storage.");
+    }
   }
 
   return (
-    <main className={styles.gallery}>
+    <main className="gallery">
       <h1>Gallery</h1>
-      <p>
-        {images.length} / {MAX_GALLERY_IMAGES} images
+      <p className="gallery-count">
+        {images.length} / {MAX_IMAGES} images
       </p>
-      {error && <p role="alert">{error}</p>}
+      {error && <p className="alert" role="alert">{error}</p>}
 
-      {images.length === 0 ? (
-        <p>No saved images yet.</p>
-      ) : (
-        <ol className={styles.imageList}>
-          {images.map((pixels, index) => (
-            <GalleryItem
-              key={index}
-              pixels={pixels}
-              imageNumber={index + 1}
-              onEdit={() => editImage(index)}
-              onDelete={() => deleteImage(index)}
-            />
-          ))}
-        </ol>
-      )}
+      {images.length === 0 && <p>No saved images yet.</p>}
+
+      <ol className="gallery-list">
+        {images.map((pixels, index) => (
+          <li key={index} className="gallery-item">
+            <Preview pixels={pixels} label={`Saved pixel image ${index + 1}`} />
+            <p className="gallery-title">Image {index + 1}</p>
+            <div className="gallery-actions">
+              <button type="button" className="button" onClick={() => editImage(index)}>
+                Edit in canvas
+              </button>
+              <button
+                type="button"
+                className="button danger"
+                aria-label={`Delete image ${index + 1}`}
+                onClick={() => deleteImage(index)}
+              >
+                Delete
+              </button>
+            </div>
+          </li>
+        ))}
+      </ol>
     </main>
   );
 }
