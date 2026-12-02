@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import type { PixelImage } from "../storage";
-import { deletePixelImage, loadPixelImages } from "../storage";
+import {
+  deletePixelImage,
+  loadPixelImages,
+  MAX_GALLERY_IMAGES,
+} from "../storage";
 import styles from "./Gallery.module.css";
 
 export function Gallery() {
@@ -24,6 +28,7 @@ export function Gallery() {
   return (
     <main className={styles.gallery}>
       <h1>Gallery</h1>
+      <p>{images.length} / {MAX_GALLERY_IMAGES} images</p>
       {deleteError && <p role="alert">{deleteError}</p>}
       {images.length === 0 ? (
         <p>No saved images yet.</p>
@@ -49,7 +54,9 @@ export function Gallery() {
                 <button
                   className={styles.editButton}
                   type="button"
-                  onClick={() => navigate("/", { state: { pixels } })}
+                  onClick={() =>
+                    navigate("/", { state: { pixels, imageIndex } })
+                  }
                 >
                   Edit in canvas
                 </button>
