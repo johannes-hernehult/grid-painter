@@ -1,1 +1,1 @@
-export { CanvasBoard } from "./components/CanvarBoard";
+export { CanvasBoard } from "./components/CanvasBoard";
