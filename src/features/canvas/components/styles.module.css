@@ -1,3 +1,70 @@
+.canvasTools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 720px;
+    margin: 0 auto 0.5rem;
+}
+
+.toolButton {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #222222;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+    color: #222222;
+    cursor: pointer;
+}
+
+.toolButton[aria-pressed="true"] {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+.colorControl {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.colorInput {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.2rem;
+    border: 1px solid #222222;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.quickColors {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-left: auto;
+}
+
+.quickColor {
+    flex: 0 0 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 1px solid #222222;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.quickColor[aria-pressed="true"] {
+    outline: 2px solid #222222;
+    outline-offset: 2px;
+}
+
+.quickColor:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
 .canvasBoard {
     max-width: 720px;
     margin-inline: auto;
@@ -6,10 +73,22 @@
     gap: 1px;
     background-color: #222222;
     padding: 1px;
+    touch-action: none;
+    user-select: none;
 }
 
 .pixel {
     width: 100%;
     aspect-ratio: 1;
+    padding: 0;
+    border: 0;
     background-color: #ffffff;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.pixel:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
 }
