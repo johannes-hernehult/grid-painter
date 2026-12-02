@@ -1,16 +1,29 @@
 .gallery {
-  max-width: 960px;
+  width: min(100%, 1040px);
   margin: 0 auto;
 }
 
 .gallery h1 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.gallery > p {
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.gallery > p[role="alert"] {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-small);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
 }
 
 .imageList {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr));
+  gap: 1.15rem;
   padding: 0;
   list-style: none;
 }
