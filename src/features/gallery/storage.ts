@@ -1,8 +1,9 @@
-import { PIXEL_COUNT, type Pixel } from "../canvas/hooks/usePixelCanvas";
+import { isPixelArray, type Pixel } from "../canvas";
 
-export const GALLERY_STORAGE_KEY = "grid-painter:gallery:v1";
-export const MAX_GALLERY_IMAGES = 32;
 export type PixelImage = Pixel[];
+
+export const MAX_GALLERY_IMAGES = 32;
+const STORAGE_KEY = "grid-painter:gallery:v1";
 
 export class GalleryFullError extends Error {
   constructor() {
@@ -11,72 +12,53 @@ export class GalleryFullError extends Error {
   }
 }
 
-export function isPixelImage(value: unknown): value is PixelImage {
-  return (
-    Array.isArray(value) &&
-    value.length === PIXEL_COUNT &&
-    value.every((pixel) => pixel === null || typeof pixel === "string")
-  );
-}
-
 export function loadPixelImages(): PixelImage[] {
   try {
-    const savedImages = localStorage.getItem(GALLERY_STORAGE_KEY);
-    if (!savedImages) {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) {
       return [];
     }
 
-    const parsed: unknown = JSON.parse(savedImages);
+    const parsed: unknown = JSON.parse(saved);
     if (!Array.isArray(parsed)) {
       return [];
     }
 
-    return parsed.filter(isPixelImage).slice(0, MAX_GALLERY_IMAGES);
+    return parsed.filter(isPixelArray).slice(0, MAX_GALLERY_IMAGES);
   } catch {
     return [];
   }
 }
 
-export function deletePixelImage(imageIndex: number): void {
-  const savedImages = loadPixelImages();
-  if (
-    !Number.isInteger(imageIndex) ||
-    imageIndex < 0 ||
-    imageIndex >= savedImages.length
-  ) {
-    throw new Error("The selected gallery image does not exist.");
-  }
-
-  savedImages.splice(imageIndex, 1);
-  localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(savedImages));
+function saveAllImages(images: PixelImage[]) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(images));
 }
 
-export function savePixelImage(
-  pixels: readonly Pixel[],
-  imageIndex?: number,
-): void {
-  if (!isPixelImage(pixels)) {
-    throw new Error(`A saved image must contain exactly ${PIXEL_COUNT} pixels.`);
+function assertImageExists(images: PixelImage[], imageIndex: number) {
+  if (!images[imageIndex]) {
+    throw new Error("The selected gallery image does not exist.");
+  }
+}
+
+export function addPixelImage(pixels: PixelImage) {
+  const images = loadPixelImages();
+  if (images.length >= MAX_GALLERY_IMAGES) {
+    throw new GalleryFullError();
   }
 
-  const savedImages = loadPixelImages();
-  if (imageIndex !== undefined) {
-    if (
-      !Number.isInteger(imageIndex) ||
-      imageIndex < 0 ||
-      imageIndex >= savedImages.length
-    ) {
-      throw new Error("The selected gallery image does not exist.");
-    }
+  saveAllImages([...images, pixels]);
+}
 
-    savedImages[imageIndex] = [...pixels];
-  } else {
-    if (savedImages.length >= MAX_GALLERY_IMAGES) {
-      throw new GalleryFullError();
-    }
+export function updatePixelImage(imageIndex: number, pixels: PixelImage) {
+  const images = loadPixelImages();
+  assertImageExists(images, imageIndex);
 
-    savedImages.push([...pixels]);
-  }
+  saveAllImages(images.map((image, i) => (i === imageIndex ? pixels : image)));
+}
 
-  localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(savedImages));
+export function deletePixelImage(imageIndex: number) {
+  const images = loadPixelImages();
+  assertImageExists(images, imageIndex);
+
+  saveAllImages(images.filter((_, i) => i !== imageIndex));
 }

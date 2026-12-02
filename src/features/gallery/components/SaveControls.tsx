@@ -1,42 +1,22 @@
-import { useState } from "react";
-import type { Pixel } from "../../canvas/hooks/usePixelCanvas";
-import { GalleryFullError, savePixelImage } from "../storage";
+import { Button } from "../../../shared";
+import type { Pixel } from "../../canvas";
+import { useSaveImage } from "../hooks/useSaveImage";
+import styles from "./SaveControls.module.css";
 
 interface SaveControlsProps {
-  pixels: readonly Pixel[];
+  pixels: Pixel[];
   editingImageIndex: number | null;
 }
 
-export function SaveControls({
-  pixels,
-  editingImageIndex,
-}: SaveControlsProps) {
-  const [status, setStatus] = useState("");
-
-  function handleSave() {
-    try {
-      savePixelImage(pixels, editingImageIndex ?? undefined);
-      setStatus(
-        editingImageIndex === null
-          ? "Image saved to the gallery."
-          : "Image updated in the gallery.",
-      );
-    } catch (error) {
-      setStatus(
-        error instanceof GalleryFullError
-          ? "The gallery is full. Delete an image before saving another."
-          : "Could not save the image. Check your browser storage settings.",
-      );
-    }
-  }
+export function SaveControls({ pixels, editingImageIndex }: SaveControlsProps) {
+  const { status, saveImage } = useSaveImage(editingImageIndex);
+  const isEditing = editingImageIndex !== null;
 
   return (
-    <div className="save-controls">
-      <button className="save-button" type="button" onClick={handleSave}>
-        {editingImageIndex === null
-          ? "Save image to gallery"
-          : "Update image in gallery"}
-      </button>
+    <div className={styles.controls}>
+      <Button variant="filled" onClick={() => saveImage(pixels)}>
+        {isEditing ? "Update image in gallery" : "Save image to gallery"}
+      </Button>
       {status && <p role="status">{status}</p>}
     </div>
   );

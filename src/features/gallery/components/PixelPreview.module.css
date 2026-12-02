@@ -1,0 +1,13 @@
+.preview {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 1px;
+  background-color: #222222;
+}
+
+.pixel {
+  min-width: 0;
+  min-height: 0;
+}
