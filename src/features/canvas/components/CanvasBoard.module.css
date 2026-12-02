@@ -1,0 +1,24 @@
+.board {
+  display: grid;
+  gap: 1px;
+  padding: 1px;
+  background-color: #222222;
+  touch-action: none;
+  user-select: none;
+}
+
+.pixel {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background-color: #ffffff;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.pixel:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}

@@ -1,54 +1,39 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
+import { DEFAULT_COLOR, PIXEL_COUNT } from "../constants";
+import type { Pixel, PixelTool } from "../types";
+import { createBlankPixels } from "../utils/pixels";
 
-export type PixelTool = "draw" | "erase";
-export type Pixel = string | null;
-
-export const PIXEL_COUNT = 16 * 16;
-const DEFAULT_COLOR = "#222222";
-
-function createBlankCanvas(): Pixel[] {
-  return Array.from({ length: PIXEL_COUNT }, () => null);
-}
-
-export function usePixelCanvas() {
-  const [pixels, setPixels] = useState<Pixel[]>(createBlankCanvas);
+/**
+ * Owns the canvas state: the pixels, the selected tool and the active color.
+ * Pass `initialPixels` to start from an existing image instead of a blank one.
+ */
+export function usePixelCanvas(initialPixels?: Pixel[]) {
+  const [pixels, setPixels] = useState<Pixel[]>(
+    () => initialPixels ?? createBlankPixels(),
+  );
   const [tool, setTool] = useState<PixelTool>("draw");
   const [activeColor, setActiveColor] = useState(DEFAULT_COLOR);
 
-  const paintPixel = useCallback(
-    (index: number) => {
-      if (!Number.isInteger(index) || index < 0 || index >= PIXEL_COUNT) {
-        return;
-      }
-
-      const color = tool === "erase" ? null : activeColor;
-      setPixels((currentPixels) => {
-        if (currentPixels[index] === color) {
-          return currentPixels;
-        }
-
-        const nextPixels = [...currentPixels];
-        nextPixels[index] = color;
-        return nextPixels;
-      });
-    },
-    [activeColor, tool],
-  );
-
-  const loadPixels = useCallback((nextPixels: readonly Pixel[]) => {
-    if (
-      nextPixels.length !== PIXEL_COUNT ||
-      nextPixels.some((pixel) => pixel !== null && typeof pixel !== "string")
-    ) {
+  function paintPixel(index: number) {
+    if (index < 0 || index >= PIXEL_COUNT) {
       return;
     }
 
-    setPixels([...nextPixels]);
-  }, []);
+    const newColor = tool === "erase" ? null : activeColor;
 
-  const clearCanvas = useCallback(() => {
-    setPixels(createBlankCanvas());
-  }, []);
+    setPixels((currentPixels) => {
+      // Dragging fires this many times per pixel; skip no-op updates.
+      if (currentPixels[index] === newColor) {
+        return currentPixels;
+      }
+
+      return currentPixels.map((pixel, i) => (i === index ? newColor : pixel));
+    });
+  }
+
+  function clearCanvas() {
+    setPixels(createBlankPixels());
+  }
 
   return {
     pixels,
@@ -57,7 +42,6 @@ export function usePixelCanvas() {
     setTool,
     setActiveColor,
     paintPixel,
-    loadPixels,
     clearCanvas,
   };
 }
