@@ -1,7 +1,0 @@
-.editor {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  width: min(100%, 760px);
-  margin: 0 auto;
-}
