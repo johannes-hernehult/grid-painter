@@ -1,5 +1,5 @@
 # Grid Painter
-
+**Live Link** [https://grid-painter-jh.netlify.app/](https://grid-painter-jh.netlify.app/)
 A 16×16 pixel-art drawing and gallery web application where you can sketch pixel art, save creations to a local gallery, and reopen them for editing. Built with **React**, **TypeScript**, **React Router**, and **Vite**.
 
 ## Features
